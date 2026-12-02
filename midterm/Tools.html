@@ -169,21 +169,75 @@
             background-color: var(--color-primary);
             height: 50px;
         }
-    </style>
 
+        .header-inner {
+            min-height: 100px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 1rem;
+            flex-wrap: wrap;
+            padding-block: 1rem;
+        }
+
+        /* nav bar*/
+        .navbar ul {
+            
+            
+            list-style-type: ;
+            display: ;
+            gap: ;
+            background-color: var(--color-neutral);
+            padding: 10px;
+            margin: 10px;
+            overflow: hidden;
+        }
+
+        .navbar a{
+            
+            color: var(--color-text-light);
+            text-decoration: none;
+            padding: 15px;
+            display: block;
+            text-align: center;
+        }
+
+        .navbar a:hover{
+            
+            background-color: var(--color-primary);
+        }
+
+        .navbar li{
+            
+            float: right;
+        }
+    </style>
+  
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="container">
         <h1>Tools</h1>
+        
+
+        <nav class="navbar">
+            <ul>
+                <li><a href="index.html">Home</a></li>
+                <li><a href="Rules.html">Rules!!!</a></li>
+                <li><a href="Tools.html">Tools</a></li>
+                <li><a href="Who.html">Who???</a></li>
+            </ul>
+        </nav>
+
+
 
         <section>
-            <h2>Color Palette</h2>
+            <h2>Full name</h2>
             <div class="color-palette">
                 <div class="color-swatch" style="background-color: var(--color-primary); color: var(--color-text-light);">
-                    <strong>Primary Color</strong>
-                    <p>#3498db</p>
-                    <small>Contrast Ratio: 4.6:1</small>
+                    <strong>abe</strong>
+                    <p>lopes</p>
+                    <small>jr</small>
                 </div>
                 <div class="color-swatch" style="background-color: var(--color-secondary); color: var(--color-text-light);">
                     <strong>Secondary Color</strong>
@@ -208,6 +262,8 @@
             </div>
         </section>
 
+
+
         <section>
             <h2>Typography</h2>
             <h1>Heading 1 - Audiowide</h1>
@@ -216,6 +272,9 @@
             <p class="body-text">Body Text - Using Space Grotesk with a comfortable line height and readable size.</p>
             <p class="small-text">Small Text - Subtle and understated, perfect for annotations and footnotes.</p>
         </section>
+
+
+
 
         <section>
             <h2>Spacing System</h2>
@@ -229,12 +288,19 @@
             <p>Spacing blocks demonstrating size variations from xs to xl</p>
         </section>
 
+
+
+
         <section>
             <h2>Interactive Components</h2>
             <a href="#" class="button">Primary Button</a>
             <a href="#" class="link">Standard Link</a>
             <a href="#" class="link" style="color: purple;">Visited Link</a>
         </section>
+
+
+
+
     </div>
 </body>
 </html>
