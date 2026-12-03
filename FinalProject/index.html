@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ring Ring Toss!</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <header>
+        <h1>Ring! Ring! Toss!</h1>
+        <p>Why type your number when you can toss it?</p>
+    </header>
+
+    <main>
+
+        <!-- Phone Number Display -->
+        <section class="phone-section">
+            <h2>Your Phone Number</h2>
+
+            <div id="phone-number">
+                (<span class="digit">_</span>
+                <span class="digit">_</span>
+                <span class="digit">_</span>)
+                <span class="digit">_</span>
+                <span class="digit">_</span>
+                <span class="digit">_</span> -
+                <span class="digit">_</span>
+                <span class="digit">_</span>
+                <span class="digit">_</span>
+                <span class="digit">_</span>
+            </div>
+
+            <p id="progress">0 / 10 digits collected</p>
+        </section>
+
+        <!-- Main Game Area -->
+        <section id="game-area">
+
+            <!-- Slingshot and Ball -->
+            <div id="launcher">
+                <div class="slingshot-handle"></div>
+                <div class="slingshot-fork"></div>
+                <div class="slingshot-band"></div>
+                <div id="ball"></div>
+            </div>
+
+            <!-- Numbered Buckets -->
+            <div id="bucket-container">
+
+                <div class="bucket" id="bucket-0" data-number="0">
+                    <span>0</span>
+                </div>
+
+                <div class="bucket" id="bucket-1" data-number="1">
+                    <span>1</span>
+                </div>
+
+                <div class="bucket" id="bucket-2" data-number="2">
+                    <span>2</span>
+                </div>
+
+                <div class="bucket" id="bucket-3" data-number="3">
+                    <span>3</span>
+                </div>
+
+                <div class="bucket" id="bucket-4" data-number="4">
+                    <span>4</span>
+                </div>
+
+                <div class="bucket" id="bucket-5" data-number="5">
+                    <span>5</span>
+                </div>
+
+                <div class="bucket" id="bucket-6" data-number="6">
+                    <span>6</span>
+                </div>
+
+                <div class="bucket" id="bucket-7" data-number="7">
+                    <span>7</span>
+                </div>
+
+                <div class="bucket" id="bucket-8" data-number="8">
+                    <span>8</span>
+                </div>
+
+                <div class="bucket" id="bucket-9" data-number="9">
+                    <span>9</span>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- Game Controls -->
+        <section class="controls">
+
+            <div class="power-control">
+                <label for="power-slider">Toss Power</label>
+
+                <input
+                    type="range"
+                    id="power-slider"
+                    min="0"
+                    max="100"
+                    value="50"
+                >
+
+                <div class="power-labels">
+                    <span>Weak</span>
+                    <span>Strong</span>
+                </div>
+            </div>
+
+            <div class="launch-control">
+                <button id="launch-button" type="button">
+                    LAUNCH!
+                </button>
+
+                <p class="desktop-instruction">
+                    Press SPACE to launch
+                </p>
+
+                <p class="mobile-instruction">
+                    Tap to launch
+                </p>
+            </div>
+
+            <div class="extra-controls">
+                <button id="undo-button" type="button">
+                    Undo Digit
+                </button>
+
+                <button id="reset-button" type="button">
+                    Start Over
+                </button>
+            </div>
+
+        </section>
+
+        <!-- Game Feedback -->
+        <p id="game-message" aria-live="polite">
+            Adjust your power and toss the ball!
+        </p>
+
+        <button id="submit-button" type="button" disabled>
+            Submit Phone Number
+        </button>
+
+    </main>
+
+    <footer>
+        <p>Entering a phone number has never been this difficult.</p>
+    </footer>
+
+</body>
+</html>
