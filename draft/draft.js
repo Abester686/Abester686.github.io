@@ -146,8 +146,18 @@ function ballHitBall(ball1, ball2){
 function collideBalls(ball1, ball2){
   let dx = ball2.x - ball1.x;
   let dy = ball2.y - ball1.y;
-  let distance = Math.sqrt()
+  let distance = Math.sqrt(dx * dx + dy * dy);
+  let vCollisionNorm = {x: dx / distance, y:dy/distance};
+  ball1.dx -= (impulse * ball2.mass * vCollisionNorm.x);
+  ball1.dy -= (impulse * ball2.mass * vCollisionNorm.y);
+  ball2.dx += (impulse * ball1.mass * vCollisionNorm.x);
+  ball2.dy += (impulse * ball1.mass * vCollisionNorm.y);
+
+  ball1.dy = (ball1.dy * ball1.elasticity);
+  ball2.dy = (ball2.dy * ball2.elasticity);
 }
+
+
 
 function animate(){
   requestAnimationFrame(animate);
