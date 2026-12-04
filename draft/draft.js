@@ -67,6 +67,40 @@ class Cannon {
 
 let cannon = new Cannon(80,580)
 
+class CannonBall {
+  constructor(angle, x, y){
+    this.radius = 15;
+    this.mass = this.radius;
+    this.angle = angle;
+    this.x = x;
+    this.y = y;
+    this.dx = Math.cos(angle) * 7;
+    this.dy = Math.sin(angle) * 7;
+    this.gravity = 0.05;
+    this.elasticity = 0.008;
+    this.friction = 0.08;
+    this.timeDiff1 = null;
+    this.timeDiff2 = new Date();
+  }
+
+  move() {
+    if(this.y + this.radius < 500){
+      this.dy += this.gravity;
+    }
+
+    this.dx = this.dx - (this.dx*this.friction);
+    this.x += this.dx;
+    this.y += this.dy;
+  }
+
+  draw() {
+    ctx.fillStyle = "black";
+    ctx.beginPath();
+    ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
+    ctx.fill();
+  }
+}
+
 function animate(){
   requestAnimationFrame(animate);
   ctx.clearRect(0,0,.width,.height);
