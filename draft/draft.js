@@ -36,6 +36,8 @@ class Cannon {
   constructor(x,y){
     this.x=x;
     this.y=y;
+    this.topX = x-20;
+    this.topY = y-95;
   }
 
   stand() {
@@ -46,12 +48,24 @@ class Cannon {
     ctx.stroke();
   }
 
+  rotateTop() {
+    if(mousePos){
+      angle = Math.atan2(mousePos.y - (this.y-50), mousePos.x - (this.x+15));
+      ctx.translate((this.x+15), (this.y-50);
+      ctx.rotate(angle);
+      ctx.translate(-(this.x+15), -(this.y-50));
+    }
+  }
+
   draw() {
     this.stand();
+    ctx.save();
+    this.rotateTop();
+    ctx.drawImage(cannonTop,this.topX,this.topY,100,50);
   }
 }
 
-let sling = new sling(80,580)
+let cannon = new Cannon(80,580)
 
 function animate(){
   requestAnimationFrame(animate);
