@@ -101,6 +101,54 @@ class CannonBall {
   }
 }
 
+let cannonBalls = [];
+
+function ballHitWall(ball){
+  if(ball.x + ball.radius > 580 || 
+    ball.x - ball.radius < 20 ||
+    ball.y + ball.radius > 580 ||
+    ball.y - ball.radius < 20) {
+      if(ball.timeDiff1){
+        ball.timeDiff1 = new Date() - ball.timeDiff1;
+        // ball.timeDiff2 < 200 ? 
+      }
+      //if(ball)
+    ball.dy = (ball.dy * ball.elasticity);
+    if (ball.x + ball.radius > 580){
+      ball.x = 20 + ball.radius;
+      ball.dx *= -1;
+    }else if(ball.x - ball.radius < 20){
+      ball.x = 20 + ball.radius;
+      ball.dx *= -1;
+    }else if(ball.y + ball.radius > 580){
+      ball.y = 580 - ball.radius;
+      ball.dy *= -1;
+    }else if(ball.y - ball.radius < 20){
+      ball.y = 20 + ball.radius;
+      ball.dy *= -1;
+    }
+      ball.timeDiff1 = new Date();
+
+    }
+}
+
+function ballHitBall(ball1, ball2){
+  let collision = false;
+  let dx = ball1.x - ball2.x;
+  let dy = ball1.y - ball2.y;
+  let distance = (dx * dx + dy * dy);
+  if(distance <= (ball1.radius + ball2.radius)*(ball1.radius + ball2.radius)){
+    collision = true;
+  }
+  return collision;
+}
+
+function collideBalls(ball1, ball2){
+  let dx = ball2.x - ball1.x;
+  let dy = ball2.y - ball1.y;
+  let distance = Math.sqrt()
+}
+
 function animate(){
   requestAnimationFrame(animate);
   ctx.clearRect(0,0,.width,.height);
