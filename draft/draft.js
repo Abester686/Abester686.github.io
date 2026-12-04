@@ -157,14 +157,30 @@ function collideBalls(ball1, ball2){
   ball2.dy = (ball2.dy * ball2.elasticity);
 }
 
+function collide(index){
+  let ball = cannonBalls[index];
+  for(let j = index + 1; j < cannonBalls.length; j++){
+    let testBall = cannonBalls[j];
+    if(ballHitBall(ball, testBall)){
+      collideBalls(ball,testBall);
+    }
+  }
+}
 
+ 
 
 function animate(){
   requestAnimationFrame(animate);
-  ctx.clearRect(0,0,.width,.height);
+  ctx.clearRect(0,0,canvas.width,canvas.height);
   drawBorder();
-
-  sling.draw();
+  cannon.draw();
+  ctx.restore();
+  cannonBalls.forEach((ball, index)=> {
+    ball.move();
+    ballHitWall(ball);
+    collide(index);
+    ball.draw();
+  });
 }
 
 animate();
