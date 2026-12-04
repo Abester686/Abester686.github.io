@@ -183,4 +183,20 @@ function animate(){
   });
 }
 
+let imgCount = 1;
+function renderImages(){
+  if (--imgCount>0){
+    return;
+  }
+  animate();
+}
+
+canvas.addEventListener("mousemove". e=> {
+  mousePos = {
+    x: e.clientX - canvas.offsetLeft, y: e.clientY - canvas.offsetTop
+  }
+});
+
+
+
 animate();
