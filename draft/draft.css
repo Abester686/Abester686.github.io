@@ -3,7 +3,7 @@
 }
 
 body {
-    background-color: rgb(17, 11, 40);
+    background-color: #333;
     color: white;
     margin: 0;
     display: flex;
@@ -17,5 +17,5 @@ body {
 
 #canvas {
     border-radius: 5px;
-    background-color: blueviolet;
+    background-color: #f0f0f0;
 }

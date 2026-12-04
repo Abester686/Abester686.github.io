@@ -2,7 +2,7 @@ const canvas = document.getElementById("canvas");
 const stx = canvas.getContext("2d");
 
 let cannonTop = new Image();
-cannonTopannonTop.src=""
+cannonTopannonTop.src="https://ia801504.us.archive.org/32/items/cannon_202104/cannon.png";
 cannonTop.onload = renderImages;
 
 let mousePos = null;
@@ -12,7 +12,7 @@ let canshoot = true;
 
 function drawBorder(){
   ctx.fillStyle = "#ff0000";
-  ctx.fillRect(0,0,.width,.height);
+  ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.clearRect(20,20,560,560);
 }
 
@@ -23,8 +23,8 @@ function sortBallPos(x,y){
   let distance = Math.sqrt(dx*dx + dy*dy);
   let originalAngle = Math.atan2(dy,dx);
 
-  let newX = (cannon.x + 15) + distance * Math.cos(originalAngle + rotatedAngle):
-  let newY = (cannon.y - 50) + distance * Math.sin(originalAngle + rotatedAngle):
+  let newX = (cannon.x + 15) + distance * Math.cos(originalAngle + rotatedAngle);
+  let newY = (cannon.y - 50) + distance * Math.sin(originalAngle + rotatedAngle);
 
   return{
     x: newX,
@@ -51,7 +51,7 @@ class Cannon {
   rotateTop() {
     if(mousePos){
       angle = Math.atan2(mousePos.y - (this.y-50), mousePos.x - (this.x+15));
-      ctx.translate((this.x+15), (this.y-50);
+      ctx.translate((this.x+15), (this.y-50));
       ctx.rotate(angle);
       ctx.translate(-(this.x+15), -(this.y-50));
     }
@@ -191,12 +191,26 @@ function renderImages(){
   animate();
 }
 
-canvas.addEventListener("mousemove". e=> {
+canvas.addEventListener("mousemove", e => {
   mousePos = {
     x: e.clientX - canvas.offsetLeft, y: e.clientY - canvas.offsetTop
   }
 });
 
+canvas.addEventListener("click", e => {
+  if(angle < -2 || angle > 0.5) return;
+  if(!canshoot) return;
+  canshoot = false;
+  let ballPos = sortBallPos(a=cannon.topX + 100, cannon.topY + 30);
+  cannonBalls.push(
+    new CannonBall(angle, ballPos.x, ballPos.y)
+  );
 
+  cannonSfx.currentTime = 0.2;
+  cannonSfx,play();
+  setTimeout(() => {
+    canshoot = true;
+  }, 1000)
+})
 
-animate();
+//animate();
