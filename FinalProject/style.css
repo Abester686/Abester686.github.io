@@ -4,13 +4,14 @@
    ========================= */
 
 :root {
-    --cream: #fff3d6;
+    --color-primary: #F3E6B3;;     
+    --color-secondary: #2394f1;   
+    --color-accent: #5d131b;      
+    --color-neutral: #12213c;    
+    --color-highlight: #F5C542;   
+
     --red: #b52c38;
-    --dark-red: #801d28;
-    --gold: #d99a30;
-    --blue: #26649b;
     --brown: #80502d;
-    --dark: #342d29;
     --sand: #f2e0b8;
 }
 
@@ -20,8 +21,8 @@
 
 body {
     margin: 0;
-    background-color: var(--cream);
-    color: var(--dark);
+    background-color: var(--color-primary);
+    color: var(--color-neutral);
     font-family: Arial, Helvetica, sans-serif;
     text-align: center;
 }
@@ -38,16 +39,16 @@ header {
 
     border-image: repeating-linear-gradient(
         90deg,
-        var(--red) 0px,
-        var(--red) 40px,
-        var(--cream) 40px,
-        var(--cream) 80px
+        var(--color-accent) 0px,
+        var(--color-accent) 40px,
+        var(--color-primary) 40px,
+        var(--color-primary) 80px
     ) 20;
 }
 
 h1 {
     margin: 0;
-    color: var(--red);
+    color: var(--color-accent);
     font-size: clamp(30px, 5vw, 60px);
     font-weight: 900;
     text-transform: uppercase;
@@ -82,7 +83,7 @@ main {
 #phone-number {
     display: inline-block;
     background-color: white;
-    border: 3px solid var(--red);
+    border: 3px solid var(--color-accent);
     border-radius: 8px;
     padding: 15px 20px;
     font-family: monospace;
@@ -94,7 +95,7 @@ main {
 .digit {
     display: inline-block;
     min-width: 0.6em;
-    color: var(--blue);
+    color: var(--color-secondary);
 }
 
 #progress {
@@ -171,7 +172,7 @@ main {
     width: 78px;
     height: 25px;
 
-    border-bottom: 5px solid var(--dark);
+    border-bottom: 5px solid var(--color-neutral);
     border-radius: 50%;
 }
 
@@ -180,7 +181,19 @@ main {
    BALL
    ========================= */
 
-#ball {
+.ball{
+    height: 100px;
+    width: 100px;
+    background-color: var(--color-secondary);
+    border: var(--color-neutral);
+    border-radius: 50%;
+    position: absolute;
+    left: 0;
+    bottom: 0;
+}
+
+
+ #ball {
     position: absolute;
     top: 15px;
     left: 50%;
@@ -191,7 +204,7 @@ main {
     background: radial-gradient(
         circle at 30% 25%,
         #8bc8ff,
-        var(--blue) 60%,
+        var(--color-secondary) 60%,
         #153b60
     );
 
@@ -200,7 +213,7 @@ main {
 
     transform: translateX(-50%);
     z-index: 10;
-}
+} 
 
 
 /* =========================
@@ -280,7 +293,7 @@ main {
 /* Alternate bucket colors */
 
 .bucket:nth-child(even) {
-    --bucket-color: var(--gold);
+    --bucket-color: var(--color-highlight);
 }
 
 
