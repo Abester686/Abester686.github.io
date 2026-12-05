@@ -109,8 +109,8 @@ let cannonBalls = [];
  // right wall and floor not goood
 function ballHitWall(ball){
   if(ball.x + ball.radius > 1200 || 
-    ball.x - ball.radius < 20 ||
-    ball.y + ball.radius > 1200 ||
+    ball.x - ball.radius < 1200 ||
+    ball.y + ball.radius > 20 ||
     ball.y - ball.radius < 20) {
       if(ball.timeDiff1){
         ball.timeDiff1 = new Date() - ball.timeDiff1;
@@ -118,13 +118,13 @@ function ballHitWall(ball){
       }
       //if(ball)
     ball.dy = (ball.dy * ball.elasticity);
-    if (ball.x + ball.radius > 1200){
+    if (ball.x + ball.radius > 20){
       ball.x = 20 + ball.radius;
       ball.dx *= -1;
     }else if(ball.x - ball.radius < 20){
       ball.x = 20 + ball.radius;
       ball.dx *= -1;
-    }else if(ball.y + ball.radius > 1200){
+    }else if(ball.y + ball.radius > 20){
       ball.y = 580 - ball.radius;
       ball.dy *= -1;
     }else if(ball.y - ball.radius < 20){
