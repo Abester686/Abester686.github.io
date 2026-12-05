@@ -1,8 +1,8 @@
 const canvas = document.getElementById("canvas");
-const stx = canvas.getContext("2d");
+const ctx = canvas.getContext("2d");
 
 let cannonTop = new Image();
-cannonTopannonTop.src="https://ia801504.us.archive.org/32/items/cannon_202104/cannon.png";
+cannonTop.src = "https://ia801504.us.archive.org/32/items/cannon_202104/cannon.png";
 cannonTop.onload = renderImages;
 
 let mousePos = null;
@@ -11,9 +11,9 @@ let canshoot = true;
 
 
 function drawBorder(){
-  ctx.fillStyle = "#ff0000";
+  ctx.fillStyle = "#0011ff";
   ctx.fillRect(0,0,canvas.width,canvas.height);
-  ctx.clearRect(20,20,560,560);
+  ctx.clearRect(20,20,canvas.width - 40,canvas.height - 40);
 }
 
 function sortBallPos(x,y){
@@ -65,7 +65,7 @@ class Cannon {
   }
 }
 
-let cannon = new Cannon(80,580)
+let cannon = new Cannon(80,canvas.height - 20);
 
 class CannonBall {
   constructor(angle, x, y){
@@ -103,24 +103,28 @@ class CannonBall {
 
 let cannonBalls = [];
 
+
+ /// fix why ball stops shortly
+ // left wall and celling good
+ // right wall and floor not goood
 function ballHitWall(ball){
-  if(ball.x + ball.radius > 580 || 
+  if(ball.x + ball.radius > 1200 || 
     ball.x - ball.radius < 20 ||
-    ball.y + ball.radius > 580 ||
+    ball.y + ball.radius > 1200 ||
     ball.y - ball.radius < 20) {
       if(ball.timeDiff1){
         ball.timeDiff1 = new Date() - ball.timeDiff1;
-        // ball.timeDiff2 < 200 ? 
+        // ball.timeDiff2 < 200 ??? 
       }
       //if(ball)
     ball.dy = (ball.dy * ball.elasticity);
-    if (ball.x + ball.radius > 580){
+    if (ball.x + ball.radius > 1200){
       ball.x = 20 + ball.radius;
       ball.dx *= -1;
     }else if(ball.x - ball.radius < 20){
       ball.x = 20 + ball.radius;
       ball.dx *= -1;
-    }else if(ball.y + ball.radius > 580){
+    }else if(ball.y + ball.radius > 1200){
       ball.y = 580 - ball.radius;
       ball.dy *= -1;
     }else if(ball.y - ball.radius < 20){
@@ -212,5 +216,3 @@ canvas.addEventListener("click", e => {
     canshoot = true;
   }, 1000)
 })
-
-//animate();
