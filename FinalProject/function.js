@@ -12,7 +12,7 @@ let canshoot = true;
 
 
 function drawBorder(){
-  ctx.fillStyle = "#0011ff";
+  ctx.fillStyle = "#5d131b";
   ctx.fillRect(0,0,canvas.width,canvas.height);
   ctx.clearRect(20,20,canvas.width - 40,canvas.height - 40);
 }
@@ -78,14 +78,14 @@ class CannonBall {
     this.dx = Math.cos(angle) * 7;
     this.dy = Math.sin(angle) * 7;
     this.gravity = 0.05;
-    this.elasticity = 0.008;
-    this.friction = 0.08;
+    this.elasticity = 0.5;
+    this.friction = 0.005;
     this.timeDiff1 = null;
     this.timeDiff2 = new Date();
   }
 
   move() {
-    if(this.y + this.radius < 500){
+    if(this.y + this.radius < 580){
       this.dy += this.gravity;
     }
 
@@ -95,7 +95,7 @@ class CannonBall {
   }
 
   draw() {
-    ctx.fillStyle = "black";
+    ctx.fillStyle = "red";
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
     ctx.fill();
@@ -109,9 +109,9 @@ let cannonBalls = [];
  // left wall and celling good
  // right wall and floor not goood
 function ballHitWall(ball){
-  if(ball.x + ball.radius > 1200 || 
-    ball.x - ball.radius < 1200 ||
-    ball.y + ball.radius > 20 ||
+  if(ball.x + ball.radius > canvas.width - 20 || 
+    ball.x - ball.radius < 20 ||
+    ball.y + ball.radius > canvas.height - 20 ||
     ball.y - ball.radius < 20) {
       if(ball.timeDiff1){
         ball.timeDiff1 = new Date() - ball.timeDiff1;
@@ -119,14 +119,15 @@ function ballHitWall(ball){
       }
       //if(ball)
     ball.dy = (ball.dy * ball.elasticity);
-    if (ball.x + ball.radius > 20){
-      ball.x = 20 + ball.radius;
+
+    if (ball.x + ball.radius > canvas.width - 20){
+      ball.x = canvas.width - 20 - ball.radius;
       ball.dx *= -1;
     }else if(ball.x - ball.radius < 20){
       ball.x = 20 + ball.radius;
       ball.dx *= -1;
-    }else if(ball.y + ball.radius > 20){
-      ball.y = 580 - ball.radius;
+    }else if(ball.y + ball.radius > canvas.height - 20){
+      ball.y = canvas.height - 20 - ball.radius;
       ball.dy *= -1;
     }else if(ball.y - ball.radius < 20){
       ball.y = 20 + ball.radius;
