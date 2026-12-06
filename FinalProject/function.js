@@ -4,6 +4,7 @@ const ctx = canvas.getContext("2d");
 
 let cannonTop = new Image();
 cannonTop.src = "https://ia801504.us.archive.org/32/items/cannon_202104/cannon.png";
+
 cannonTop.onload = renderImages;
 
 let mousePos = null;
@@ -95,7 +96,7 @@ class CannonBall {
   }
 
   draw() {
-    ctx.fillStyle = "red";
+    ctx.fillStyle = "#12213c";
     ctx.beginPath();
     ctx.arc(this.x, this.y, this.radius, 0, Math.PI * 2);
     ctx.fill();
@@ -154,6 +155,12 @@ function collideBalls(ball1, ball2){
   let dy = ball2.y - ball1.y;
   let distance = Math.sqrt(dx * dx + dy * dy);
   let vCollisionNorm = {x: dx / distance, y:dy/distance};
+  let vRelativeVelocity = {x: ball1.dx - ball2.dx, y: ball1.dy - ball2.dy};
+  let speed = vRelativeVelocity.x * vCollisionNorm.x + vRelativeVelocity.y * vCollisionNorm.y;
+
+  if(speed < 0) return;
+  let impulse = 2 * speed / (ball1.mass + ball2.mass);
+
   ball1.dx -= (impulse * ball2.mass * vCollisionNorm.x);
   ball1.dy -= (impulse * ball2.mass * vCollisionNorm.y);
   ball2.dx += (impulse * ball1.mass * vCollisionNorm.x);
@@ -212,9 +219,21 @@ canvas.addEventListener("click", e => {
     new CannonBall(angle, ballPos.x, ballPos.y)
   );
 
-  cannonSfx.currentTime = 0.2;
-  cannonSfx,play();
+  // cannonSfx.currentTime = 0.2;
+  // cannonSfx,play();
+
   setTimeout(() => {
     canshoot = true;
-  }, 1000)
+  }, 5)
+
+  function removecannonBall(idToRemove) {
+    cannonBalls = cannonBalls.filter(ball => ball.id !== idToRemove);
+    draw();
+  }
+
+  setTimeout(() => {
+    removecannonBall();
+  }, 10000)
+
+
 })
