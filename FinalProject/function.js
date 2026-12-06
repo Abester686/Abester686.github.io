@@ -226,14 +226,41 @@ canvas.addEventListener("click", e => {
     canshoot = true;
   }, 5)
 
-  function removecannonBall(idToRemove) {
-    cannonBalls = cannonBalls.filter(ball => ball.id !== idToRemove);
-    draw();
+  function removecannonBall() {
+    if (cannonBalls.length > 0) {
+      cannonBalls.shift();
+      draw();
+    }
   }
 
-  setTimeout(() => {
-    removecannonBall();
-  }, 10000)
+  setTimeout(removecannonBall, 10000)
+});
 
 
-})
+// canvas.addEventListener("keydown", e => if(e.code === "Space"){
+//   if(angle < -2 || angle > 0.5) return;
+//   if(!canshoot) return;
+//   canshoot = false;
+//   let ballPos = sortBallPos(a=cannon.topX + 100, cannon.topY + 30);
+//   cannonBalls.push(
+//     new CannonBall(angle, ballPos.x, ballPos.y)
+//   );
+
+//   // cannonSfx.currentTime = 0.2;
+//   // cannonSfx,play();
+
+//   setTimeout(() => {
+//     canshoot = true;
+//   }, 5)
+
+//   function removecannonBall() {
+//     if (cannonBalls.length > 0) {
+//       cannonBalls.shift();
+//       draw();
+//     }
+//   }
+
+//   setTimeout(removecannonBall, 10000)
+
+
+// });
