@@ -47,6 +47,10 @@
             --radius-sm: 4px;
             --radius-md: 8px;
             --radius-lg: 12px;
+
+            --img-sm: 100px;
+            --img-sm: 200px;
+            --img-lg: 300px:
         }
 
         * {
@@ -202,13 +206,20 @@
             
             float: right;
         }
+
+         .logo img{
+            width: var(--img-size, var(--img-size));
+            height: auto;
+
+        }
+
     </style>
 
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="container">
-        <h1>Who???</h1>
+        <h1></h1>
         
         <div class="logo"></div>
         <nav class="navbar">
@@ -221,34 +232,7 @@
         </nav>
 
         <section>
-            <h2>Color Palette</h2>
-            <div class="color-palette">
-                <div class="color-swatch" style="background-color: var(--color-primary); color: var(--color-text-light);">
-                    <strong>Primary Color</strong>
-                    <p>#3498db</p>
-                    <small>Contrast Ratio: 4.6:1</small>
-                </div>
-                <div class="color-swatch" style="background-color: var(--color-secondary); color: var(--color-text-light);">
-                    <strong>Secondary Color</strong>
-                    <p>#2ecc71</p>
-                    <small>Contrast Ratio: 4.8:1</small>
-                </div>
-                <div class="color-swatch" style="background-color: var(--color-accent); color: var(--color-text-light);">
-                    <strong>Accent Color</strong>
-                    <p>#e74c3c</p>
-                    <small>Contrast Ratio: 4.5:1</small>
-                </div>
-                <div class="color-swatch" style="background-color: var(--color-neutral); color: var(--color-text-light);">
-                    <strong>Neutral Color</strong>
-                    <p>#34495e</p>
-                    <small>Contrast Ratio: 4.7:1</small>
-                </div>
-                <div class="color-swatch" style="background-color: var(--color-highlight); color: var(--color-text-dark);">
-                    <strong>Highlight Color</strong>
-                    <p>#f1c40f</p>
-                    <small>Contrast Ratio: 4.9:1</small>
-                </div>
-            </div>
+            <div class="logo" style="--img-size: var(--img-sm);"> <img src="Who.png" alt="Mischief mMkers"> <img src="Thee Zack W.png" alt="Thee All Mighty Zack Weaver"> <img src="Zachw.jpg" alt="Image of Zack"></div>
         </section>
 
         <section>
