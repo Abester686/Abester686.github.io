@@ -213,6 +213,34 @@
 
         }
 
+        .Hscroll {
+            max-height: 120 px;
+            border: 1px solid #ddd; 
+            display: flex;
+            overflow-x: auto;
+
+        }
+
+        .Hscroll::-webkit-scrollbar{
+            /* min-width: 110px;
+            height: 110px;
+            text-align: 110px;
+            background-color: var(--color-highlight);
+            margin-right: 2px; */
+            width: 0;
+        }
+
+        .Hscroll .item{
+            min-width: 210px;
+            height: 210px;
+            line-height: 110px;
+            text-align: center;
+            background-color: #167ebf;
+            margin-right: 2px;
+        }
+
+
+
     </style>
 
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -235,33 +263,23 @@
             <div class="logo" style="--img-size: var(--img-sm);"> <img src="Who.png" alt="Mischief mMkers"> <img src="Thee Zack W.png" alt="Thee All Mighty Zack Weaver"> <img src="Zachw.jpg" alt="Image of Zack"></div>
         </section>
 
-        <section>
-            <h2>Typography</h2>
-            <h1>Heading 1 - Audiowide</h1>
-            <h2>Heading 2 - Audiowide</h2>
-            <h3>Heading 3 - Audiowide</h3>
-            <p class="body-text">Body Text - Using Space Grotesk with a comfortable line height and readable size.</p>
-            <p class="small-text">Small Text - Subtle and understated, perfect for annotations and footnotes.</p>
-        </section>
 
-        <section>
-            <h2>Spacing System</h2>
-            <div class="spacing-demo">
-                <div class="spacing-block" style="width: var(--spacing-xs)"></div>
-                <div class="spacing-block" style="width: var(--spacing-sm)"></div>
-                <div class="spacing-block" style="width: var(--spacing-md)"></div>
-                <div class="spacing-block" style="width: var(--spacing-lg)"></div>
-                <div class="spacing-block" style="width: var(--spacing-xl)"></div>
-            </div>
-            <p>Spacing blocks demonstrating size variations from xs to xl</p>
-        </section>
 
-        <section>
-            <h2>Interactive Components</h2>
-            <a href="#" class="button">Primary Button</a>
-            <a href="#" class="link">Standard Link</a>
-            <a href="#" class="link" style="color: purple;">Visited Link</a>
-        </section>
     </div>
+
+    <h1>Fall '26 Staff</h1>
+     <div class="Hscroll">
+            
+
+            <div class="item">1st staff</div>
+            <div class="item">2nd staff</div>
+            <div class="item">3rd staff</div>
+            <div class="item">4th staff</div>
+            
+    </div>
+
+        <h1>Volunteers</h1>
+        <h1>Mighty Alunmi</h1>
+
 </body>
 </html>
