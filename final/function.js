@@ -11,6 +11,8 @@ let mousePos = null;
 let angle = null;
 let canshoot = true;
 
+let collectedDigits = [];
+const digits = document.querySelectorAll(".digit");
 
 function drawBorder(){
   ctx.fillStyle = "#5d131b";
@@ -83,6 +85,7 @@ class CannonBall {
     this.friction = 0.005;
     this.timeDiff1 = null;
     this.timeDiff2 = new Date();
+    this.collected = false;
   }
 
   move() {
@@ -116,7 +119,7 @@ class Bucket {
   }
 
   draw() {
-    ctx.save();
+    // ctx.save();
     ctx.strokeStyle = "#5d131b";
     ctx.lineWidth = 4;
     ctx.beginPath ();
@@ -127,13 +130,12 @@ class Bucket {
     ctx.lineTo(this.x + this.width, this.y);
     ctx.stroke();
 
-    ctx.fillText (this.digit, this.x + this.width / 2, this.y + this.height / 2 + 10);
-
     ctx.fillText(
       this.digit,
-      this.y + this.width / 2,
-      this.y + this.height / 2 + 10
+      this.x + this.width / 2,
+      this.y + this.height / 2
     );
+    ctx.restore();
   }
 }
 
@@ -152,7 +154,7 @@ for(let i = 0; i < 10; i++){
     i
   )
 );
-  bucketX += width + 30;
+  bucketX += width + 10;
 
 }
 
@@ -206,6 +208,20 @@ function ballHitBucket(ball, bucket) {
 }
 
 function ballHitBWall (ball, bucket){
+  // if (
+  //   ball.dy > 0 &&
+  //   ball.y < bucket.y &&
+  //   ball.y + ball.radius >= bucket.y &&
+  //   (
+  //     Math.abs(ball.x - bucket.x) < ball.radius ||
+  //     Math.abs(ball.x - (bucket.x + bucket.width)) < ball.radius
+  //   )
+  // ){
+  //   ball.y = bucket.y - ball.radius;
+  //   ball.y *= -ball.elasticity;
+  //   return;
+  // }
+
   if (
     ball.y + ball.radius > bucket.y &&
     ball.y - ball.radius < bucket.y + bucket.height
@@ -272,6 +288,9 @@ function collide(index){
 
  
 
+
+
+
 function animate(){
   requestAnimationFrame(animate);
   ctx.clearRect(0,0,canvas.width,canvas.height);
@@ -287,9 +306,16 @@ function animate(){
     ball.move();
 
     buckets.forEach(bucket => {
-      if (ballHitBucket(ball, bucket)) {
-        console.log("In bucket:" + bucket.digit);
-      }
+      ballHitBWall(ball, bucket);
+
+      if (ballHitBucket(ball, bucket) &&
+      !ball.colledted &&
+      collectedDigits.length < 10
+    ){
+      collectedDigits.push(bucket.digit);
+      ball.colledted = true;
+      updatePhoneNum();
+    }
     });
 
     ballHitWall(ball);
@@ -298,6 +324,13 @@ function animate(){
   });
 
 }
+
+
+
+
+
+
+
 
 let imgCount = 1;
 function renderImages(){
@@ -322,8 +355,6 @@ canvas.addEventListener("click", e => {
     new CannonBall(angle, ballPos.x, ballPos.y)
   );
 
-  // cannonSfx.currentTime = 0.2;
-  // cannonSfx,play();
 
   setTimeout(() => {
     canshoot = true;
@@ -337,3 +368,35 @@ canvas.addEventListener("click", e => {
 
   setTimeout(removecannonBall, 10000)
 });
+
+function updatePhoneNum() {
+  for(let i = 0; i < collectedDigits.length; i++){
+    if(i < collectedDigits.length){
+    digits[i].textContent = collectedDigits[i];
+    }
+    else{
+      digits[i].textContent = "_";
+    }
+  }
+
+  document.getElementById("progress").textContent = 
+  collectedDigits.length + " / 10 digits collected";
+
+  document.getElementById("submit-button").disabled =
+  collectedDigits.length !== 10;
+};
+
+document.getElementById("undo-button")
+  .addEventListener("click", () => {
+    collectedDigits.pop();
+    updatePhoneNum();
+  });
+
+document.getElementById("reset-button")
+  .addEventListener("click", () => {
+    collectedDigits.length = 0;
+    cannonBalls.length = 0;
+    updatePhoneNum();
+    document.getElementById("game-message").textContent = 
+      "Adjust your aim and shoot the ball"
+  })
