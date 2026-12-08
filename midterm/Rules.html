@@ -239,33 +239,37 @@
         .scrollbox{
             height: 1000px;
             width: 600px;
+            gap: 20px;
             overflow-y: auto;
             overscroll-behavior: contain;
             scrollbar-gutter: stable;
             border: 1px solid #ccc;
             padding: 16px;
+
         }
 
         .scrollbox .item{
             min-width: 300px;
-            height: 200px;
+            height: 300px;
             line-height: 110px;
             text-align: center;
             background-color: var(--color-secondary);
             margin-right: 2px;
             padding: 1px;
-
+            gap: 20px;
         }
 
          .scrollbox .item img{
             width: var(--img-size, var(--img-sm));
             height: auto;
+            gap: 20px;
         }
 
         .rules-layout {
             display: flex;
             align-items: flex-start;
             gap: 20px;
+            overflow-y: auto;
         }
 
         .rulesCont {
@@ -298,47 +302,47 @@
             <section class="scrollbox" tabindex="0" role="region" aria-label="Scroll Content">
 
                 <div class="item">
-                    <p class="text-sec"> Respect others, their space, and their work.</p> 
+                    <h3 class="text-pri"> Respect others, their space, and their work.</h3> 
                 </div>
                 
                 <div class="item">
-                    <h1 class="text-sec"> Observe <strong>safety</strong> for you, others, and equipment.</h1> 
+                    <h3 class="text-pri"> Observe <strong>safety</strong> for you, others, and equipment.</h3> 
                 </div>
 
                 <div class="item">
-                    <h1 class="text-sec"> PLEASE...report problems with equipment.</h1> 
+                    <h3 class="text-pri"> PLEASE...report problems with <strong>equipment</strong>.</h3> 
                 </div>
 
                 <div class="item">
-                    <h2 class="text-sec"> Remember, using slang speech OR pop culture as an excuse for denigrating people identifying with a race, age group, gender, sexual orientation, physical ability, etc., is not for the BTU.</h2> 
+                    <h3 class="text-pri"> Remember, using slang speech OR pop culture as an excuse for denigrating people identifying with a race, age group, gender, sexual orientation, physical ability, etc., is not for the BTU.</h3> 
                 </div>
 
                 <div class="item">
-                    <h1 class="text-sec"> Report taking the last "____________". ex. Glue stick.</h1> 
+                    <h3 class="text-pri"> Report taking the last "____________". ex. Glue stick.</h3> 
                 </div>
 
                 <div class="item">
-                    <h1 class="text-sec"> First ask approval to remove any tool or material from the lab.</h1> 
+                    <h3 class="text-pri"> First ask approval to remove any tool or material from the lab.</h3> 
                 </div>
 
                 <div class="item">
-                    <h1 class="text-sec"> Protect surfaces from hot glue, paint, marmots, etc.</h1> 
+                    <h3 class="text-pri"> Protect surfaces from hot glue, paint, marmots, etc.</h3> 
                 </div>
 
                 <div class="item">
-                    <h1 class="text-sec"> Keep common work areas clear of your stuff, when you can.</h1> 
+                    <h3 class="text-pri"> <strong>Keep common work areas clear of your stuff, when you can.</strong></h3> 
                 </div>
 
                 <div class="item">
-                    <h1 class="text-sec"> Put things back where they belong, not just where you found them.</h1> 
+                    <h3 class="text-pri"> <strong>Put things back where they belong, not just where you found them.</strong></h3> 
                 </div>
 
                 <div class="item">
-                    <h1 class="text-sec"> Let the staff know if anyone is not being cool.</h1> 
+                    <h3 class="text-pri"> Let the staff know if anyone is not being cool.</h3> 
                 </div>
 
                 <div class="item">
-                    <h1 class="text-sec"> Clear scraps of material on a common work area.</h1> 
+                    <h3 class="text-pri"> Clear scraps of material on a common work area.</h3> 
                 </div>
                 
             </section>
@@ -346,5 +350,15 @@
     </div>
 
 </body>
+
+<footer>
+    <h2>Policies:</h3>
+    <h3>1. BTU Lab observes all <a href="https://www.cu.edu/ope/aps/2027" class="link"> policies and codes of conduct of Colorado University</a>.</h3>
+    <h3>2. Access to BTU will be removed for anyone repeatedly disregarding lab rules and policies and/or disrespecting others.</h3>
+
+    <div>
+        <h3>Materials: <strong>BTU LAB IS NOT A FREE SUPPLY STORE.</strong> But there are many ways to barter, including displaying your work in BTU, tagging us in social media, offering workshops, volunteering to organize supplies, and more. If you need something, we ask that you give something in return.</h3>
+    </div>
+</footer>
 
 </html>
