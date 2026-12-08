@@ -47,6 +47,30 @@
             --radius-sm: 4px;
             --radius-md: 8px;
             --radius-lg: 12px;
+
+            --img-sm: 50px;
+            --img-md: 600px;
+    
+        }
+
+        .text-pri{
+            color: var(--color-primary);
+        }
+
+        .text-sec{
+            color: var(--color-secondary);
+        }
+
+        .text-acc{
+            color: var(--color-accent);
+        }
+
+        .text-Hig{
+            color: var(--color-highlight);
+        }
+
+        .text-nu{
+            color: var(--color-neutral);
         }
 
         * {
@@ -202,6 +226,52 @@
             
             float: right;
         }
+
+        .logo img{
+            width: var(--img-size);
+            height: auto;
+        }
+
+        .logo{
+            display: flex;
+        }
+
+        .scrollbox{
+            height: 1000px;
+            width: 600px;
+            overflow-y: auto;
+            overscroll-behavior: contain;
+            scrollbar-gutter: stable;
+            border: 1px solid #ccc;
+            padding: 16px;
+        }
+
+        .scrollbox .item{
+            min-width: 300px;
+            height: 200px;
+            line-height: 110px;
+            text-align: center;
+            background-color: var(--color-secondary);
+            margin-right: 2px;
+            padding: 1px;
+
+        }
+
+         .scrollbox .item img{
+            width: var(--img-size, var(--img-sm));
+            height: auto;
+        }
+
+        .rules-layout {
+            display: flex;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .rulesCont {
+            flex: 1;
+            min-width: 0;
+        }
     </style>
 
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
@@ -219,10 +289,62 @@
             </ul>
         </nav>
     </div>
-</body>
+    <div class="logo" style="--img-size: var(--img-md);">
+        <img src="BreakingtheLaw.png" alt="Breaking the Law">
+        <div class="ruleCont">
+            <h1>Rules</h1>
+            <h1 class="text-pri"> 1. BE COOL*.</h1>
 
-<footer>
-    
-</footer>
+            <section class="scrollbox" tabindex="0" role="region" aria-label="Scroll Content">
+
+                <div class="item">
+                    <p class="text-sec"> Respect others, their space, and their work.</p> 
+                </div>
+                
+                <div class="item">
+                    <h1 class="text-sec"> Observe <strong>safety</strong> for you, others, and equipment.</h1> 
+                </div>
+
+                <div class="item">
+                    <h1 class="text-sec"> PLEASE...report problems with equipment.</h1> 
+                </div>
+
+                <div class="item">
+                    <h2 class="text-sec"> Remember, using slang speech OR pop culture as an excuse for denigrating people identifying with a race, age group, gender, sexual orientation, physical ability, etc., is not for the BTU.</h2> 
+                </div>
+
+                <div class="item">
+                    <h1 class="text-sec"> Report taking the last "____________". ex. Glue stick.</h1> 
+                </div>
+
+                <div class="item">
+                    <h1 class="text-sec"> First ask approval to remove any tool or material from the lab.</h1> 
+                </div>
+
+                <div class="item">
+                    <h1 class="text-sec"> Protect surfaces from hot glue, paint, marmots, etc.</h1> 
+                </div>
+
+                <div class="item">
+                    <h1 class="text-sec"> Keep common work areas clear of your stuff, when you can.</h1> 
+                </div>
+
+                <div class="item">
+                    <h1 class="text-sec"> Put things back where they belong, not just where you found them.</h1> 
+                </div>
+
+                <div class="item">
+                    <h1 class="text-sec"> Let the staff know if anyone is not being cool.</h1> 
+                </div>
+
+                <div class="item">
+                    <h1 class="text-sec"> Clear scraps of material on a common work area.</h1> 
+                </div>
+                
+            </section>
+        </div>
+    </div>
+
+</body>
 
 </html>
