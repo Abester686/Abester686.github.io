@@ -261,6 +261,13 @@ function animate(){
 
   cannonBalls.forEach((ball, index) => {
     ball.move();
+
+    buckets.forEach(bucket => {
+      if (ballHitBucket(ball, bucket)) {
+        console.log("In bucket:" + bucket.digit);
+      }
+    });
+
     ballHitWall(ball);
     collide(index);
     ball.draw();
@@ -308,20 +315,6 @@ canvas.addEventListener("click", e => {
   setTimeout(removecannonBall, 10000)
 });
 
-let score = 0;
-function ballHitBucket(ball, bucket) {
-  if(
-    ball.x - ball,radius > bucket.x &&
-    ball.x + ball,radius < bucket.x + bucket.width &&
-    ball.y - ball.radius >= bucket.y &&
-    ball.y + ball.radius <= bucket.y + bucket.height &&
-    ball.dy > 0 
-  ) {
-    score += bucket.digit;
-    return true;
-  }
-  return false;
-}
 
 function drawdigit() {
   ctx.fillText = "#12223c";
