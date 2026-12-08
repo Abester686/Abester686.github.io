@@ -119,7 +119,7 @@ class Bucket {
   }
 
   draw() {
-    // ctx.save();
+    ctx.save();
     ctx.strokeStyle = "#5d131b";
     ctx.lineWidth = 4;
     ctx.beginPath ();
@@ -143,8 +143,8 @@ let buckets = [];
 
 let bucketX = 200;
 for(let i = 0; i < 10; i++){
-  let width = 80 - (i * 4);
-  let height = 60 - (i * 3);
+  let width = 100 - (i * 4);
+  let height = 70 - (i * 3);
   buckets.push(
     new Bucket(
     bucketX, 
@@ -208,19 +208,7 @@ function ballHitBucket(ball, bucket) {
 }
 
 function ballHitBWall (ball, bucket){
-  // if (
-  //   ball.dy > 0 &&
-  //   ball.y < bucket.y &&
-  //   ball.y + ball.radius >= bucket.y &&
-  //   (
-  //     Math.abs(ball.x - bucket.x) < ball.radius ||
-  //     Math.abs(ball.x - (bucket.x + bucket.width)) < ball.radius
-  //   )
-  // ){
-  //   ball.y = bucket.y - ball.radius;
-  //   ball.y *= -ball.elasticity;
-  //   return;
-  // }
+ 
 
   if (
     ball.y + ball.radius > bucket.y &&
@@ -309,11 +297,11 @@ function animate(){
       ballHitBWall(ball, bucket);
 
       if (ballHitBucket(ball, bucket) &&
-      !ball.colledted &&
+      !ball.collected &&
       collectedDigits.length < 10
     ){
       collectedDigits.push(bucket.digit);
-      ball.colledted = true;
+      ball.collected = true;
       updatePhoneNum();
     }
     });
@@ -370,7 +358,7 @@ canvas.addEventListener("click", e => {
 });
 
 function updatePhoneNum() {
-  for(let i = 0; i < collectedDigits.length; i++){
+  for(let i = 0; i < digits.length; i++){
     if(i < collectedDigits.length){
     digits[i].textContent = collectedDigits[i];
     }
@@ -399,4 +387,14 @@ document.getElementById("reset-button")
     updatePhoneNum();
     document.getElementById("game-message").textContent = 
       "Adjust your aim and shoot the ball"
-  })
+  });
+
+document.getElementById("submit-button")
+  .addEventListener("click", () => {
+    if(collectedDigits.length !== 10) return;
+    let phoneNum = collectedDigits.join("");
+    document.getElementById("game-message").textContent =
+      "Successfully submitted: " + phoneNum;
+    console.log(phoneNum);
+
+  });
