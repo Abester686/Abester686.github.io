@@ -92,7 +92,7 @@
         }
 
         .container {
-            max-width: 1200px;
+            width: 100%;
             margin: 0 auto;
         }
 
@@ -130,7 +130,7 @@
 
         /* Color Palette Section */
         .color-palette {
-            background-color: forestgreen;
+            /* background-color: forestgreen; */
             display: grid;
             grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
             gap: var(--spacing-md);
@@ -200,13 +200,9 @@
         }
 
          .footer {
-            
-            
-            
             display: flex;
             /* justify-content: center; */
-            /* align-items: center; */
-            
+            /* align-items: center; */            
             background-color: var(--color-primary);
             /* padding: 10px;
             margin: 10px;
@@ -250,10 +246,11 @@
         }
 
         /*logo*/
-
         .logo img{
             width: var(--img-size);
             height: auto;
+            justify-content: center;
+            align-items: center;
         }
     </style>
 
@@ -264,12 +261,12 @@
         
         <nav class="navbar">
             <ul>
-                <div class="logo" style=""> <img src="BTU Logo.png" alt="BTU Logo"> </div>
+                <div class="logo" style="--img-size: var(--img-md);"> <img src="BTU Logo.png" alt="BTU Logo"> </div>
                 <li><a href="index.html">Home</a></li>
                 <li><a href="Rules.html">Lab Rules & Policies!!!</a></li>
                 <li><a href="Tools.html">Tools</a></li>
                 <li><a href="Who.html">Mischief Makers???</a></li>
-                <div class="logo"> <img src="Blowthingsup Logo.png" alt="Blowthingsup Logo"> </div>
+                <div class="logo" style="--img-size: var(--img-md);"> <img src="Blowthingsup Logo.png" alt="Blowthingsup Logo"> </div>
             </ul>
         </nav>
 

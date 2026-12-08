@@ -52,6 +52,10 @@
             --img-sm: 100px;
             --img-md: 370px;
             --img-lg: 300px:
+            -img-hu: 200px;
+            --img-zw: 400px;
+            --img-mm: 400px;
+            --img-zm: 450px;
         }
 
         /* Colors */
@@ -90,7 +94,7 @@
         }
 
         .container {
-            max-width: 1200px;
+            width: 100%;
             margin: 0 auto;
         }
 
@@ -229,12 +233,16 @@
             float: right;
         }
 
-         .logo img{
-            width: var(--img-size);
-            height: auto;
+        .logo {
+            display: flex;
             justify-content: center;
             align-items: center;
+            flex-direction: row;
+        }
 
+        .logo img{
+            width: var(--img-size);
+            height: auto;
         }
 
         .Hscroll {
@@ -283,9 +291,13 @@
             </ul>
         </nav>
 
-        <section>
-            <div class="logo" style="--img-size: var(--img-md);"> <img src="Who.png" alt="Mischief mMkers"> <img src="Thee Zack W.png" alt="Thee All Mighty Zack Weaver"> <img src="Zachw.jpg" alt="Image of Zack"></div>
+        <section class="logo">
+            <div class="logo" style="--img-size: var(--img-mm);"> <img src="Who.png" alt="Mischief mMkers"> </div>
+            <div class="logo" style="--img-size: var(--img-zw);"><img src="Thee Zack W.png" alt="Thee All Mighty Zack Weaver"> </div>
+            <div class="logo" style="--img-size: var(--img-zm);"><img src="Zachw.jpg" alt="Image of Zack"></div>
         </section>
+
+
 
 
 
