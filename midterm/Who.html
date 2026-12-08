@@ -48,9 +48,31 @@
             --radius-md: 8px;
             --radius-lg: 12px;
 
+            --img-xs: 50px;
             --img-sm: 100px;
-            --img-sm: 200px;
+            --img-md: 370px;
             --img-lg: 300px:
+        }
+
+        /* Colors */
+        .text-pri{
+            color: var(--color-primary);
+        }
+
+        .text-sec{
+            color: var(--color-secondary);
+        }
+
+        .text-acc{
+            color: var(--color-accent);
+        }
+
+        .text-Hig{
+            color: var(--color-highlight);
+        }
+
+        .text-nu{
+            color: var(--color-neutral);
         }
 
         * {
@@ -208,8 +230,10 @@
         }
 
          .logo img{
-            width: var(--img-size, var(--img-size));
+            width: var(--img-size);
             height: auto;
+            justify-content: center;
+            align-items: center;
 
         }
 
@@ -222,24 +246,24 @@
         }
 
         .Hscroll::-webkit-scrollbar{
-            /* min-width: 110px;
-            height: 110px;
-            text-align: 110px;
-            background-color: var(--color-highlight);
-            margin-right: 2px; */
             width: 0;
         }
 
         .Hscroll .item{
-            min-width: 210px;
-            height: 210px;
+            min-width: 450px;
+            height: 600px;
             line-height: 110px;
             text-align: center;
-            background-color: #167ebf;
+            background-color: #f13c3c;
             margin-right: 2px;
+            padding: 1px;
+
         }
 
-
+        .Hscroll .item img{
+            width: var(--img-size, var(--img-md));
+            height: auto;
+        }
 
     </style>
 
@@ -253,14 +277,14 @@
         <nav class="navbar">
             <ul>
                 <li><a href="index.html">Home</a></li>
-                <li><a href="Rules.html">Rules!!!</a></li>
+                <li><a href="Rules.html">Lab Rules & Policies!!!</a></li>
                 <li><a href="Tools.html">Tools</a></li>
-                <li><a href="Who.html">Who???</a></li>
+                <li><a href="Who.html">Mischief Makers???</a></li>
             </ul>
         </nav>
 
         <section>
-            <div class="logo" style="--img-size: var(--img-sm);"> <img src="Who.png" alt="Mischief mMkers"> <img src="Thee Zack W.png" alt="Thee All Mighty Zack Weaver"> <img src="Zachw.jpg" alt="Image of Zack"></div>
+            <div class="logo" style="--img-size: var(--img-md);"> <img src="Who.png" alt="Mischief mMkers"> <img src="Thee Zack W.png" alt="Thee All Mighty Zack Weaver"> <img src="Zachw.jpg" alt="Image of Zack"></div>
         </section>
 
 
@@ -269,17 +293,104 @@
 
     <h1>Fall '26 Staff</h1>
      <div class="Hscroll">
-            
 
-            <div class="item">1st staff</div>
-            <div class="item">2nd staff</div>
-            <div class="item">3rd staff</div>
-            <div class="item">4th staff</div>
+            <div class="item">
+                <h1 class="text-sec">Bella C</h1> <img src="BellaC.jpg" alt="Bella C"> 
+            </div>
+            <div class="item">
+                <h1 class="text-sec">Keturah D</h1> <img src="KeturahD.jpg" alt="KeturahD"> 
+            </div>
+            <div class="item">
+                <h1 class="text-sec">Vani C</h1><img src="VaniC.png" alt="VaniC"> 
+            </div>
+            <div class="item">
+               <h1 class="text-sec">Terri H</h1> <img src="TerriH.jpg" alt="TerriH">
+            </div>
+            <div class="item">
+                <h1 class="text-sec">Leo H</h1> <img src="LeoH.jpg" alt="LeoH">
+            </div>
+            <div class="item">
+                <h1 class="text-sec">Sage M</h1> <img src="SageM.jpg" alt="SageM">
+            </div>
+
             
     </div>
 
-        <h1>Volunteers</h1>
-        <h1>Mighty Alunmi</h1>
+    <h1>Valuable Volunteers</h1>
+    <div class="Hscroll">
+            
+            <div class="item">
+                <h1 class="text-sec">Danny R</h1> <img src="DannyR.jpg" alt="Danny">
+            </div>
+             <div class="item">
+                <h1 class="text-sec">Anika S</h1><img src="AnikaS.jpg" alt="Anika S">
+            </div>
+             <div class="item">
+                <h1 class="text-sec">Bri E</h1> <img src="BriE.jpg" alt="Bri E">
+            </div>
 
+             <div class="item">
+                <h1 class="text-sec">Autumn D</h1> <img src="AutumnD.jpg" alt="Autumn D">
+            </div>
+
+             <div class="item">
+                <h1 class="text-sec">Lucky B</h1> <img src="LuckyB.jpg" alt="Lucky B">
+            </div>
+             <div class="item">
+                <h1 class="text-sec">Yunessa R</h1> <img src="YunessaR.jpg" alt="Yunessa R">
+            </div>
+             <div class="item">
+                <h1 class="text-sec">Jacob L M</h1> <img src="JacobLM.jpg" alt="Jacob L M">
+            </div>
+             <div class="item">
+                <h1 class="text-sec">Elly J</h1> <img src="EllyJ.jpg" alt="Elly J">
+            </div>
+             <div class="item">
+                <h1 class="text-sec">Pale B H</h1> <img src="PaulB.jpg" alt="Paul B">
+            </div>
+    </div>
+
+    <h1>Mighty Alunmi</h1>
+    <div class="Hscroll">
+
+         <div class="item">
+            <h1 class="text-sec"> Krithik R</h1> <img src="KrithikR.jpg" alt="Krithik R">
+        </div>
+
+        <div class="item">
+            <h1 class="text-sec"> Pete B</h1> <img src="Pete B.png" alt="Pete B">
+        </div>
+
+        <div class="item">
+            <h1 class="text-sec"> Sena U</h1> <img src="SenaU.jpg" alt="Sena U">
+        </div>
+
+        <div class="item">
+            <h1 class="text-sec"> Arjun R</h1> <img src="ArjunR.jpg" alt="Arjun R">
+        </div>
+
+        <div class="item">
+            <h1 class="text-sec"> Bart B</h1><img src="BartB.jpg" alt="Bart B">
+        </div>
+
+        <div class="item">
+            <h1 class="text-sec"> Xin W</h1> <img src="XinW.jpg" alt="Xin W">
+        </div>
+
+        <div class="item">
+            <h1 class="text-sec"> Ashkey S</h1> <img src="AshkeyS.jpg" alt="Ashkey S">
+        </div>
+
+        <div class="item">
+            <h1 class="text-sec"> Kai A</h1> <img src="KaiA.jpg" alt="Kai A">
+        </div>
+
+        <div class="item">
+            <h1 class="text-sec"> Sophie B</h1> <img src="SophieB.jpg" alt="Sophie B">
+        </div>
+
+        <div class="item">
+            <h1 class="text-sec"> Kaya W</h1> <img src="KayaW.jpg" alt="Kaya W">
+        </div>
 </body>
 </html>
