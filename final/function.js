@@ -116,15 +116,15 @@ class Bucket {
   }
 
   draw() {
+    ctx.save();
     ctx.strokeStyle = "#5d131b";
     ctx.lineWidth = 4;
     ctx.beginPath ();
     ctx.moveTo(this.x, this.y);
 
     ctx.lineTo(this.x + 5,this.y + this.height);
-    ctx.lineTo(this.x + this.width, this.y);
-
     ctx.lineTo(this.x + this.width - 5, this.y + this.height);
+    ctx.lineTo(this.x + this.width, this.y);
     ctx.stroke();
 
     ctx.fillText (this.digit, this.x + this.width / 2, this.y + this.height / 2 + 10);
@@ -142,7 +142,7 @@ let buckets = [];
 let bucketX = 200;
 for(let i = 0; i < 10; i++){
   let width = 80 - (i * 4);
-  let height = 55 - (i * 3);
+  let height = 60 - (i * 3);
   buckets.push(
     new Bucket(
     bucketX, 
@@ -197,12 +197,36 @@ function ballHitBucket(ball, bucket) {
     ball.x - ball.radius > bucket.x &&
     ball.x + ball.radius < bucket.x + bucket.width &&
     ball.y - ball.radius >= bucket.y &&
-    ball.x + ball.radius <= bucket.y + bucket.height &&
+    ball.y + ball.radius <= bucket.y + bucket.height &&
     ball.dy > 0
   ){
     return true;
   }
   return false;
+}
+
+function ballHitBWall (ball, bucket){
+  if (
+    ball.y + ball.radius > bucket.y &&
+    ball.y - ball.radius < bucket.y + bucket.height
+  ) {
+    if(
+      ball.x + ball.radius >= bucket.x &&
+      ball.x < bucket.x &&
+      ball.dx > 0
+    ){
+      ball.x = bucket.x - ball.radius;
+      ball.dx *= -ball.elasticity;
+    }
+    else if(
+      ball.x - ball.radius <= bucket.x + bucket.width &&
+      ball.x > bucket.x + bucket.width &&
+      ball.dx < 0
+    ){
+      ball.x = bucket.x + bucket.width + ball.radius;
+      ball.dx *= -ball.elasticity;
+    }
+  }
 }
 
 function ballHitBall(ball1, ball2){
@@ -293,7 +317,7 @@ canvas.addEventListener("click", e => {
   if(angle < -2 || angle > 0.5) return;
   if(!canshoot) return;
   canshoot = false;
-  let ballPos = sortBallPos(a=cannon.topX + 100, cannon.topY + 30);
+  let ballPos = sortBallPos(cannon.topX + 100, cannon.topY + 30);
   cannonBalls.push(
     new CannonBall(angle, ballPos.x, ballPos.y)
   );
@@ -308,17 +332,8 @@ canvas.addEventListener("click", e => {
   function removecannonBall() {
     if (cannonBalls.length > 0) {
       cannonBalls.shift();
-      draw();
     }
   }
 
   setTimeout(removecannonBall, 10000)
 });
-
-
-function drawdigit() {
-  ctx.fillText = "#12223c";
-  ctx.font = "30px Arial";
-  ctx.textAlign = "left";
-  ctx.fillText("Digit: " + digit, 40, 55);
-}
