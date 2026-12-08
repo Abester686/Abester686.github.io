@@ -86,7 +86,7 @@ class CannonBall {
   }
 
   move() {
-    if(this.y + this.radius < 580){
+    if(this.y + this.radius < canvas.height -20){
       this.dy += this.gravity;
     }
 
@@ -142,7 +142,7 @@ let buckets = [];
 let bucketX = 200;
 for(let i = 0; i < 10; i++){
   let width = 80 - (i * 4);
-  let height = 70 - (i * 3);
+  let height = 55 - (i * 3);
   buckets.push(
     new Bucket(
     bucketX, 
@@ -152,7 +152,7 @@ for(let i = 0; i < 10; i++){
     i
   )
 );
-  bucketX += width + 15;
+  bucketX += width + 30;
 
 }
 
@@ -190,6 +190,19 @@ function ballHitWall(ball){
       ball.timeDiff1 = new Date();
 
     }
+}
+
+function ballHitBucket(ball, bucket) {
+  if(
+    ball.x - ball.radius > bucket.x &&
+    ball.x + ball.radius < bucket.x + bucket.width &&
+    ball.y - ball.radius >= bucket.y &&
+    ball.x + ball.radius <= bucket.y + bucket.height &&
+    ball.dy > 0
+  ){
+    return true;
+  }
+  return false;
 }
 
 function ballHitBall(ball1, ball2){
@@ -253,19 +266,6 @@ function animate(){
     ball.draw();
   });
 
-  
-    // for(let i = cannonBalls.length - 1; i >= 0; i--) {
-    //   let ball = cannonBalls[i];
-    //   ball.move();
-      
-    //   if(buckets.some(bucket = > ballHitBucket=(ball, bucket))) {
-    //     cannonBalls.splice(i,1);
-    //     continue
-    //   }
-    //   ballHitWall(ball);
-    //   collide(i);
-    //   ball.draw();
-    // }
 }
 
 let imgCount = 1;
@@ -321,4 +321,11 @@ function ballHitBucket(ball, bucket) {
     return true;
   }
   return false;
+}
+
+function drawdigit() {
+  ctx.fillText = "#12223c";
+  ctx.font = "30px Arial";
+  ctx.textAlign = "left";
+  ctx.fillText("Digit: " + digit, 40, 55);
 }
