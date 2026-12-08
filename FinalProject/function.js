@@ -106,6 +106,44 @@ class CannonBall {
 let cannonBalls = [];
 
 
+class Bucket {
+  constructor(x,y,width,height,points) {
+    this.x = x;
+    this.y = y;
+    this.width = width;
+    this.height = height;
+    this.digit = digit;
+  }
+
+  draw() {
+    ctx.strokeStyle = "#ddd";
+    ctx.lineWidth = 4;
+    ctx.beginPath ();
+    ctx.lineTo(this.x + 5,this.y + this.height);
+    ctx.lineTo(this.x + this.width, this.y);
+
+    ctx.lineTo(this.x + this.width - 5, this.y + this.height);
+    ctx.stroke();
+
+    ctx.fillText (this.digit, this.x + this.width / 2, this.y + this.height / 2 + 10);
+  }
+}
+
+let buckets = [];
+
+for(let i = 0; i < 10; i++){
+  let width = 80 - (i*4);
+  let height = 70 - (i*3);
+  buckets.push(new Bucket(
+    bucketX, canvas.height - 20 - height, width, height, i
+  ));
+  bucketX += width + 15;
+
+}
+
+
+
+
  /// fix why ball stops shortly
  // left wall and celling good
  // right wall and floor not goood
@@ -188,13 +226,24 @@ function animate(){
   drawBorder();
   cannon.draw();
   ctx.restore();
-  cannonBalls.forEach((ball, index)=> {
-    ball.move();
-    ballHitWall(ball);
-    collide(index);
-    ball.draw();
+
+  buckets.forEach(bucket => { 
+    bucket.draw();
   });
-}
+
+  
+    for(let i = cannonBalls.length - 1; i >= 0; i--) {
+      let ball = cannonBalls[i];
+      ball.move();
+      
+      if(buckets.some(bucket = > ballHitBucket=(ball, bucket))) {
+        cannonBalls.splice(i,1);
+        continue
+      }
+      ballHitWall(ball);
+      collide(i);
+      ball.draw();
+    }
 
 let imgCount = 1;
 function renderImages(){
@@ -236,31 +285,17 @@ canvas.addEventListener("click", e => {
   setTimeout(removecannonBall, 10000)
 });
 
-
-// canvas.addEventListener("keydown", e => if(e.code === "Space"){
-//   if(angle < -2 || angle > 0.5) return;
-//   if(!canshoot) return;
-//   canshoot = false;
-//   let ballPos = sortBallPos(a=cannon.topX + 100, cannon.topY + 30);
-//   cannonBalls.push(
-//     new CannonBall(angle, ballPos.x, ballPos.y)
-//   );
-
-//   // cannonSfx.currentTime = 0.2;
-//   // cannonSfx,play();
-
-//   setTimeout(() => {
-//     canshoot = true;
-//   }, 5)
-
-//   function removecannonBall() {
-//     if (cannonBalls.length > 0) {
-//       cannonBalls.shift();
-//       draw();
-//     }
-//   }
-
-//   setTimeout(removecannonBall, 10000)
-
-
-// });
+let score = 0;
+function ballHitBucket(ball, bucket) {
+  if(
+    ball.x - ball,radius > bucket.x &&
+    ball.x + ball,radius < bucket.x + bucket.width &&
+    ball.y - ball.radius >= bucket.y &&
+    ball.y + ball.radius <= bucket.y + bucket.height &&
+    ball.dy > 0 
+  ) {
+    score += bucket.digit;
+    return true;
+  }
+  return false;
+}
