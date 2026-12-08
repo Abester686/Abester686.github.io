@@ -376,25 +376,29 @@ function updatePhoneNum() {
 
 document.getElementById("undo-button")
   .addEventListener("click", () => {
+    console.log("Undo clicked");
     collectedDigits.pop();
     updatePhoneNum();
   });
 
 document.getElementById("reset-button")
   .addEventListener("click", () => {
+    console.log("Start Over clicked")
     collectedDigits.length = 0;
     cannonBalls.length = 0;
     updatePhoneNum();
-    document.getElementById("game-message").textContent = 
-      "Adjust your aim and shoot the ball"
+
+     document.getElementById("game-message").textContent = 
+       "Adjust your aim and shoot the ball"
   });
 
 document.getElementById("submit-button")
   .addEventListener("click", () => {
+    console.log("Submit clicked")
     if(collectedDigits.length !== 10) return;
     let phoneNum = collectedDigits.join("");
     document.getElementById("game-message").textContent =
       "Successfully submitted: " + phoneNum;
-    console.log(phoneNum);
+     console.log(phoneNum);
 
   });
