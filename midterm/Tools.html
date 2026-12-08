@@ -16,7 +16,7 @@
             --color-secondary: #eab712;   /* Emerald Green - Complementary Action Color */
             --color-accent: #d91616;      /* Passionate Red - Highlight / Warning Color */
             --color-neutral: #0e2149;     /* Deep Slate Gray - Neutral Text and Background */
-            --color-highlight: #ff6a24;   /* Bright Yellow - Accent / Attention Color */
+            --color-highlight: #0a9b07;   /* Bright Yellow - Accent / Attention Color */
             
             /* Derived Colors for Flexibility */
             --color-background: color-mix(in srgb, var(--color-neutral) 10%, #fdf0d5);
@@ -44,9 +44,19 @@
             --spacing-xl: 2rem;
 
             /* Border Radius */
-            --radius-sm: 4px;
-            --radius-md: 8px;
-            --radius-lg: 12px;
+               --img-xs: 50px;
+            --img-sm: 100px;
+            --img-md: 200px;
+            --img-lg: 300px:
+            --img-hu: 200px;
+            --img-zw: 400px;
+            --img-mm: 400px;
+            --img-zm: 450px;
+            --img-tt: 100%;
+        }
+
+        .text-Hig{
+            color: var(--color-highlight);
         }
 
         .text-pri{
@@ -61,7 +71,7 @@
             color: var(--color-accent);
         }
 
-        .text-Hig{
+        .text-High{
             color: var(--color-highlight);
         }
 
@@ -232,15 +242,52 @@
             
             float: right;
         }
+
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: row;
+        }
+
+        .logo img{
+            width: var(--img-size);
+            height: auto;
+        }
+
+         .Hscroll {
+            max-height: 120 px;
+            border: 1px solid #ddd; 
+            display: flex;
+            overflow-x: auto;
+
+        }
+
+        .Hscroll::-webkit-scrollbar{
+            width: 0;
+        }
+
+        .Hscroll .item{
+            min-width: 450px;
+            height: 600px;
+            line-height: 110px;
+            text-align: center;
+            background-color: var(--color-highlight);
+            margin-right: 2px;
+            padding: 1px;
+
+        }
+
+        .Hscroll .item img{
+            width: var(--img-size, var(--img-md));
+            height: auto;
+        }
     </style>
   
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Roboto+Mono:wght@400;500&display=swap" rel="stylesheet">
 </head>
 <body>
     <div class="container">
-        <h1>Tools</h1>
-        
-
         <nav class="navbar">
             <ul>
                 <li><a href="index.html">Home</a></li>
@@ -251,17 +298,55 @@
         </nav>
 
 
+        <div class="logo" style="--img-size: var(--img-tt);"> <img src="Tools.png" alt=" ATLAS Building Campus Map Location"> </div>
+
       
 
 
         <section>
-            <h2>Interactive Components</h2>
-            <a href="#" class="button">Primary Button</a>
-            <a href="#" class="link">Standard Link</a>
-            <a href="#" class="link" style="color: purple;">Visited Link</a>
+            <h2 class="text-pri" >General Tools equipment and materials are labeled</h2> <h1 class="text-Hig">GREEN</h1>
+            <h2 class="text-pri">Power tools, mostly used in the Wood Shop, are more like...</h2> <h1 class="text-Hig">GREEEEN!</h1>
         </section>
 
+        <h1 class="text-Hig"> Select Your Fighter!</h1>
+        <div class="Hscroll">
 
+                <div class="item">
+                    <img src="knives.jpeg" alt="Knives"> <h1 class="text-nu"> Knives!!!</h1> 
+                </div>
+
+                <div class="item">
+                    <img src="scissors.jpeg" alt="scissors"> <h1 class="text-nu">Scissors (not for fabric)</h1> 
+                </div>
+                <div class="item">
+                    <img src="Mats.jpeg" alt="Cutting Mats"> <h1 class="text-nu">Cutting Mats</h1> 
+                </div>
+                <div class="item">
+                    <img src="measuringT.jpeg" alt="measuring tools"> <h1 class="text-nu">Measuring Tools</h1> 
+                </div>
+                <div class="item">
+                    <img src="glues.jpeg" alt="Types of glues"> <h1 class="text-nu">Various Glues</h1> 
+                </div>
+                <div class="item">
+                    <img src="screwdrivers.jpeg" alt="types of screwdrivers"> <h1 class="text-nu">Various Screw Drivers</h1> 
+                </div>
+
+                <div class="item">
+                    <img src="zipties.jpeg" alt="zipties"> <h1 class="text-nu">Zipties</h1>  
+                </div>
+
+                <div class="item">
+                    <img src="plywood.jpeg" alt="plywood"> <h1 class="text-nu">Plywood</h1> 
+                </div>
+
+                <div class="item">
+                    <img src="hotgluegun.jpeg" alt="hot glue gun"> <h1 class="text-nu"> Hot Glue Guns</h1>  
+                </div>
+
+                <div class="item">
+                    <img src="tape.jpeg" alt="Types of tape"> <h1 class="text-nu">Various tape</h1>  
+                </div>
+        </div>
 
 
     </div>

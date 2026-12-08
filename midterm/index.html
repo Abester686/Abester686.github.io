@@ -50,10 +50,14 @@
             --radius-lg: 12px;
             --radius-cc: 50%;
 
-             --img-xs: 50px;
+            --img-xs: 50px;
             --img-sm: 100px;
             --img-md: 370px;
             --img-lg: 300px:
+            -img-hu: 200px;
+            --img-zw: 400px;
+            --img-mm: 400px;
+            --img-zm: 450px;
 
         }
 
@@ -246,11 +250,23 @@
         }
 
         /*logo*/
-        .logo img{
+        /* .logo img{
             width: var(--img-size);
             height: auto;
             justify-content: center;
             align-items: center;
+        } */
+
+        .logo {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            flex-direction: row;
+        }
+
+        .logo img{
+            width: var(--img-size);
+            height: auto;
         }
     </style>
 
@@ -271,7 +287,7 @@
         </nav>
 
         <section>
-            <h2> The ATLAS BTU Lab is an inclusive community makerspace facilitating projects at the intersection of Art, Design, Engineering and Architecture. It serves multiple functions as a general workspace, and workshop host. </h2>
+            <h1> The ATLAS BTU Lab is an inclusive community makerspace facilitating projects at the intersection of Art, Design, Engineering and Architecture. It serves multiple functions as a general workspace, and workshop host. </h1>
 
             <div class="color-palette">
                 <div class="color-swatch" style="background-color: var(--color-primary); color: var(--color-text-light);">
@@ -305,15 +321,24 @@
 
         <section>
             <div>
-                <p>FOOT</p>
-                <div class="logo"><a href="https://www.google.com/maps/place/320+UCB,+1125+18th+St,+Boulder,+CO+80309/@40.00748,-105.269909,18z/data=!4m6!3m5!1s0x876bec33866b4d51:0xa4ced41760be8040!8m2!3d40.0074416!4d-105.2699287!16s%2Fg%2F1q5bll96k!5m1!1e4?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank"> <img src="ATLSLOCO.png" alt="ATLAS Building Campus Map Location"></a> </div>
-                 <p>
-                    <ul>And, finally... <strong>WHERE?</strong></ul>
-                    <ul><strong>320 UCB</strong></ul>
-                    <ul><strong>1125 18th St</strong></ul>
-                    <ul><strong>Boulder, CO 80309</strong></ul>
-                </p>
-            </div>
+                </div>
+
+                 <section class="logo">
+                    <div class="logo" style="--img-size: var(--img-mm);"> <a href="https://www.google.com/maps/place/320+UCB,+1125+18th+St,+Boulder,+CO+80309/@40.00748,-105.269909,18z/data=!4m6!3m5!1s0x876bec33866b4d51:0xa4ced41760be8040!8m2!3d40.0074416!4d-105.2699287!16s%2Fg%2F1q5bll96k!5m1!1e4?hl=en&entry=ttu&g_ep=EgoyMDI2MTIwMi4wIKXMDSoASAFQAw%3D%3D" target="_blank"></a><img src="ATLSLOCO.png" alt=" ATLAS Building Campus Map Location"> </div>
+                    <div> 
+                        <p>
+                                   
+                        </p>
+                    </div>
+                    <div>
+                         <p>
+                            <ul>And, finally... <strong>WHERE?</strong></ul>
+                            <ul><strong>320 UCB</strong></ul>
+                            <ul><strong>1125 18th St</strong></ul>
+                            <ul><strong>Boulder, CO 80309</strong></ul>
+                        </p>
+                    </div>
+                </section>
 
         </section>
     </div>
