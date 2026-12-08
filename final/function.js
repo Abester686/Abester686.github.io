@@ -107,7 +107,7 @@ let cannonBalls = [];
 
 
 class Bucket {
-  constructor(x,y,width,height,points) {
+  constructor(x, y, width, height, digit) {
     this.x = x;
     this.y = y;
     this.width = width;
@@ -116,9 +116,11 @@ class Bucket {
   }
 
   draw() {
-    ctx.strokeStyle = "#ddd";
+    ctx.strokeStyle = "#5d131b";
     ctx.lineWidth = 4;
     ctx.beginPath ();
+    ctx.moveTo(this.x, this.y);
+
     ctx.lineTo(this.x + 5,this.y + this.height);
     ctx.lineTo(this.x + this.width, this.y);
 
@@ -126,17 +128,30 @@ class Bucket {
     ctx.stroke();
 
     ctx.fillText (this.digit, this.x + this.width / 2, this.y + this.height / 2 + 10);
+
+    ctx.fillText(
+      this.digit,
+      this.y + this.width / 2,
+      this.y + this.height / 2 + 10
+    );
   }
 }
 
 let buckets = [];
 
+let bucketX = 200;
 for(let i = 0; i < 10; i++){
-  let width = 80 - (i*4);
-  let height = 70 - (i*3);
-  buckets.push(new Bucket(
-    bucketX, canvas.height - 20 - height, width, height, i
-  ));
+  let width = 80 - (i * 4);
+  let height = 70 - (i * 3);
+  buckets.push(
+    new Bucket(
+    bucketX, 
+    canvas.height - 20 - height, 
+    width, 
+    height, 
+    i
+  )
+);
   bucketX += width + 15;
 
 }
@@ -231,19 +246,27 @@ function animate(){
     bucket.draw();
   });
 
+  cannonBalls.forEach((ball, index) => {
+    ball.move();
+    ballHitWall(ball);
+    collide(index);
+    ball.draw();
+  });
+
   
-    for(let i = cannonBalls.length - 1; i >= 0; i--) {
-      let ball = cannonBalls[i];
-      ball.move();
+    // for(let i = cannonBalls.length - 1; i >= 0; i--) {
+    //   let ball = cannonBalls[i];
+    //   ball.move();
       
-      if(buckets.some(bucket = > ballHitBucket=(ball, bucket))) {
-        cannonBalls.splice(i,1);
-        continue
-      }
-      ballHitWall(ball);
-      collide(i);
-      ball.draw();
-    }
+    //   if(buckets.some(bucket = > ballHitBucket=(ball, bucket))) {
+    //     cannonBalls.splice(i,1);
+    //     continue
+    //   }
+    //   ballHitWall(ball);
+    //   collide(i);
+    //   ball.draw();
+    // }
+}
 
 let imgCount = 1;
 function renderImages(){
